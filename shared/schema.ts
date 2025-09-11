@@ -46,6 +46,8 @@ export const insertCourtSchema = createInsertSchema(courts);
 export const insertCourtVoteSchema = createInsertSchema(courtVotes).pick({
   court_id: true,
   busy_level: true,
+}).extend({
+  busy_level: BusyLevelEnum,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -57,4 +59,5 @@ export type InsertCity = z.infer<typeof insertCitySchema>;
 export type InsertCourt = z.infer<typeof insertCourtSchema>;
 export type InsertCourtVote = z.infer<typeof insertCourtVoteSchema>;
 
-export type BusyLevel = 'low' | 'medium' | 'high';
+export const BusyLevelEnum = z.enum(['low', 'medium', 'high']);
+export type BusyLevel = z.infer<typeof BusyLevelEnum>;
