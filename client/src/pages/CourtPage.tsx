@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "wouter";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,24 +11,41 @@ import {
   ArrowLeft, MapPin, Sun, Moon, Users, Navigation, 
   Share2, Flag, Clock, Lightbulb, Home as HomeIcon 
 } from "lucide-react";
+import { api, queryKeys } from "@/lib/api";
 import type { Court, BusyLevel } from "@shared/schema";
-
-//todo: remove mock functionality - data will come from API
-const mockCourts: Record<string, Court> = {
-  "1": { id: 1, city_slug: "los-angeles", name: "Venice Beach Courts", neighborhood: "Venice", state: "CA", lat: 33.985, lng: -118.473, surface: "asphalt", indoor: false, lights: true, hoops: 6 },
-  "2": { id: 2, city_slug: "los-angeles", name: "Pan Pacific Park Courts", neighborhood: "Fairfax", state: "CA", lat: 34.072, lng: -118.351, surface: "asphalt", indoor: false, lights: true, hoops: 4 },
-  "5": { id: 5, city_slug: "new-york", name: "The Cage (W 4th)", neighborhood: "Greenwich Village", state: "NY", lat: 40.731, lng: -74.001, surface: "asphalt", indoor: false, lights: true, hoops: 2 },
-  "6": { id: 6, city_slug: "new-york", name: "Rucker Park", neighborhood: "Harlem", state: "NY", lat: 40.828, lng: -73.936, surface: "asphalt", indoor: false, lights: true, hoops: 4 },
-};
 
 export default function CourtPage() {
   const params = useParams();
-  const courtId = params.courtId as string;
-  const [busyLevel, setBusyLevel] = useState<BusyLevel>('medium');
+  const courtId = parseInt(params.courtId as string);
+  const queryClient = useQueryClient();
+  
+  const { data: court, isLoading, error } = useQuery({
+    queryKey: queryKeys.court(courtId),
+    queryFn: () => api.courts.getById(courtId),
+    enabled: !isNaN(courtId),
+  });
+  
+  const voteMutation = useMutation({
+    mutationFn: ({ courtId, busyLevel }: { courtId: number; busyLevel: BusyLevel }) => 
+      api.courts.vote(courtId, busyLevel),
+    onSuccess: () => {
+      // Invalidate and refetch court data
+      queryClient.invalidateQueries({ queryKey: queryKeys.court(courtId) });
+    },
+  });
 
-  const court = mockCourts[courtId];
-
-  if (!court) {
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading court details...</p>
+        </div>
+      </div>
+    );
+  }
+  
+  if (error || !court) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
@@ -41,8 +59,7 @@ export default function CourtPage() {
   }
 
   const handleVote = (courtId: number, level: BusyLevel) => {
-    console.log('Vote submitted:', { courtId, level });
-    setBusyLevel(level);
+    voteMutation.mutate({ courtId, busyLevel: level });
   };
 
   const handleShare = () => {
@@ -137,8 +154,8 @@ export default function CourtPage() {
               {/* Busy Meter */}
               <BusyMeter
                 courtId={court.id}
-                currentLevel={busyLevel}
-                lastUpdated="2 min ago"
+                currentLevel={court.busyLevel}
+                lastUpdated={new Date(court.lastUpdated).toLocaleString()}
                 onVote={handleVote}
               />
 
@@ -214,7 +231,7 @@ export default function CourtPage() {
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Last Updated:</span>
-                    <span>2 min ago</span>
+                    <span>{new Date(court.lastUpdated).toLocaleString()}</span>
                   </div>
                 </CardContent>
               </Card>

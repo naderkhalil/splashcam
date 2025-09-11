@@ -13,10 +13,11 @@ import type { City } from "@shared/schema";
 
 interface CitySelectorProps {
   cities: City[];
+  isLoading?: boolean;
   onCityChange?: (citySlug: string) => void;
 }
 
-export function CitySelector({ cities, onCityChange }: CitySelectorProps) {
+export function CitySelector({ cities, isLoading = false, onCityChange }: CitySelectorProps) {
   const [, setLocation] = useLocation();
   const [selectedCity, setSelectedCity] = useState("");
 
@@ -32,9 +33,10 @@ export function CitySelector({ cities, onCityChange }: CitySelectorProps) {
       <SelectTrigger 
         className="w-[200px]" 
         data-testid="button-city-selector"
+        disabled={isLoading}
       >
         <MapPin className="w-4 h-4 text-muted-foreground" />
-        <SelectValue placeholder="Choose city" />
+        <SelectValue placeholder={isLoading ? "Loading cities..." : "Choose city"} />
       </SelectTrigger>
       <SelectContent>
         {cities.map((city) => (

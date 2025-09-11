@@ -1,20 +1,19 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { CitySelector } from "@/components/CitySelector";
 import { MapPin, Menu, X } from "lucide-react";
-
-//todo: remove mock functionality - cities will come from API
-const mockCities = [
-  { slug: "san-diego", name: "San Diego", state: "CA" },
-  { slug: "los-angeles", name: "Los Angeles", state: "CA" },
-  { slug: "san-francisco", name: "San Francisco", state: "CA" },
-  { slug: "new-york", name: "New York", state: "NY" },
-];
+import { api, queryKeys } from "@/lib/api";
 
 export function Header() {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  
+  const { data: cities = [], isLoading } = useQuery({
+    queryKey: queryKeys.cities,
+    queryFn: api.cities.getAll,
+  });
 
   return (
     <header className="sticky top-0 z-50 bg-background border-b border-border">
@@ -33,7 +32,7 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-4">
-            <CitySelector cities={mockCities} />
+            <CitySelector cities={cities} isLoading={isLoading} />
             <Button
               variant={location === "/" ? "default" : "ghost"}
               size="sm"
@@ -60,7 +59,7 @@ export function Header() {
         {isMobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-border">
             <div className="space-y-2">
-              <CitySelector cities={mockCities} />
+              <CitySelector cities={cities} isLoading={isLoading} />
               <Button
                 variant={location === "/" ? "default" : "ghost"}
                 size="sm"

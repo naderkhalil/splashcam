@@ -1,25 +1,38 @@
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CitySelector } from "@/components/CitySelector";
 import { MapPin, Camera, Users, Zap } from "lucide-react";
-
-//todo: remove mock functionality
-const mockCities = [
-  { slug: "san-diego", name: "San Diego", state: "CA" },
-  { slug: "los-angeles", name: "Los Angeles", state: "CA" }, 
-  { slug: "san-francisco", name: "San Francisco", state: "CA" },
-  { slug: "new-york", name: "New York", state: "NY" },
-];
-
-const mockStats = {
-  "los-angeles": { courts: 4, live: 3 },
-  "new-york": { courts: 4, live: 4 },
-  "san-francisco": { courts: 4, live: 2 },
-  "san-diego": { courts: 4, live: 3 },
-};
+import { api, queryKeys } from "@/lib/api";
+import { useMemo } from "react";
 
 export default function Home() {
+  const { data: cities = [], isLoading: citiesLoading } = useQuery({
+    queryKey: queryKeys.cities,
+    queryFn: api.cities.getAll,
+  });
+  
+  // Get court counts for each city in parallel
+  const cityQueries = useQuery({
+    queryKey: ['city-stats'],
+    queryFn: async () => {
+      const cityStats = await Promise.all(
+        cities.map(async (city) => {
+          const courts = await api.cities.getCourts(city.slug);
+          return {
+            ...city,
+            courts: courts.length,
+            activeCourts: courts.filter(court => court.busyLevel !== 'low').length
+          };
+        })
+      );
+      return cityStats;
+    },
+    enabled: cities.length > 0,
+  });
+  
+  const cityStats = cityQueries.data || [];
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
@@ -39,7 +52,7 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <CitySelector cities={mockCities} />
+            <CitySelector cities={cities} isLoading={citiesLoading} />
             <Button size="lg" asChild data-testid="button-browse-all">
               <Link href="#cities">Browse All Cities</Link>
             </Button>
@@ -112,16 +125,31 @@ export default function Home() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {mockCities.map((city) => {
-              const stats = mockStats[city.slug as keyof typeof mockStats];
-              return (
+            {citiesLoading || cityQueries.isLoading ? (
+              // Loading skeleton
+              Array.from({ length: 4 }).map((_, i) => (
+                <Card key={i} className="animate-pulse">
+                  <CardHeader>
+                    <div className="h-6 bg-muted rounded mb-2"></div>
+                    <div className="h-4 bg-muted rounded w-1/2"></div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="h-4 bg-muted rounded"></div>
+                      <div className="h-10 bg-muted rounded"></div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            ) : (
+              cityStats.map((city) => (
                 <Card key={city.slug} className="hover-elevate transition-all duration-200">
                   <CardHeader>
                     <CardTitle className="flex items-center justify-between">
-                      <span>{city.name}</span>
+                      <span className="font-display font-bold tracking-wide">{city.name.toUpperCase()}</span>
                       <div className="flex items-center gap-1 text-sm text-primary">
                         <Zap className="w-4 h-4" />
-                        <span>{stats.live}</span>
+                        <span>{city.activeCourts}</span>
                       </div>
                     </CardTitle>
                     <p className="text-sm text-muted-foreground">{city.state}</p>
@@ -129,7 +157,7 @@ export default function Home() {
                   <CardContent>
                     <div className="space-y-3">
                       <div className="text-sm text-muted-foreground">
-                        {stats.courts} courts • {stats.live} live cams
+                        {city.courts} courts • {city.activeCourts} active
                       </div>
                       <Button 
                         asChild 
@@ -143,8 +171,8 @@ export default function Home() {
                     </div>
                   </CardContent>
                 </Card>
-              );
-            })}
+              ))
+            )}
           </div>
         </div>
       </div>
