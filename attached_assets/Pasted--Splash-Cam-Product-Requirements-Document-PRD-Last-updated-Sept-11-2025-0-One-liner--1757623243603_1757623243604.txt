@@ -1,0 +1,69 @@
+# Splash Cam — Product Requirements Document (PRD)
+
+*Last updated: Sept 11, 2025*
+
+## 0) One-liner
+
+**Splash Cam** is “Surfline for pickup hoops.” Browse courts by city/state, watch live cams (placeholder video for now), and see how busy a court is right now. Favorite courts, get alerts, and plan your run.
+
+---
+
+## 1) Goals & Success
+
+**Primary goal (MVP):** Ship a web app where users can browse US courts (San Diego, Los Angeles, San Francisco, New York), open a court page, and watch a placeholder video stream. Users can favorite courts and view a simple “busy meter.”
+
+**Success (MVP):**
+
+* TTI < 3s on broadband for city/court pages.
+* Placeholder video reliably plays everywhere.
+* Favorites persistence works across sessions (localStorage for MVP; optional auth later).
+* Busy meter reflects recent user check-ins/votes (<30 min) and basic heuristics.
+
+---
+
+## 12) Seed Data (example)
+
+`/data/courts.json`
+
+```json
+{
+  "cities": [
+    {"slug": "san-diego", "name": "San Diego", "state": "CA"},
+    {"slug": "los-angeles", "name": "Los Angeles", "state": "CA"},
+    {"slug": "san-francisco", "name": "San Francisco", "state": "CA"},
+    {"slug": "new-york", "name": "New York", "state": "NY"}
+  ],
+  "courts": [
+    {"id": 1, "city_slug": "los-angeles", "name": "Venice Beach Courts", "neighborhood": "Venice", "state": "CA", "lat": 33.985, "lng": -118.473, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 6},
+    {"id": 2, "city_slug": "los-angeles", "name": "Pan Pacific Park Courts", "neighborhood": "Fairfax", "state": "CA", "lat": 34.072, "lng": -118.351, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 4},
+    {"id": 3, "city_slug": "los-angeles", "name": "Echo Park Courts", "neighborhood": "Echo Park", "state": "CA", "lat": 34.078, "lng": -118.260, "surface": "asphalt", "indoor": false, "lights": false, "hoops": 2},
+    {"id": 4, "city_slug": "los-angeles", "name": "Runyon Canyon Courts", "neighborhood": "Hollywood Hills", "state": "CA", "lat": 34.105, "lng": -118.348, "surface": "asphalt", "indoor": false, "lights": false, "hoops": 2},
+
+    {"id": 5, "city_slug": "new-york", "name": "The Cage (W 4th)", "neighborhood": "Greenwich Village", "state": "NY", "lat": 40.731, "lng": -74.001, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 2},
+    {"id": 6, "city_slug": "new-york", "name": "Rucker Park", "neighborhood": "Harlem", "state": "NY", "lat": 40.828, "lng": -73.936, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 4},
+    {"id": 7, "city_slug": "new-york", "name": "Tompkins Square Park Courts", "neighborhood": "East Village", "state": "NY", "lat": 40.726, "lng": -73.981, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 4},
+    {"id": 8, "city_slug": "new-york", "name": "Dyckman Park", "neighborhood": "Inwood", "state": "NY", "lat": 40.867, "lng": -73.922, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 4},
+
+    {"id": 9, "city_slug": "san-francisco", "name": "Hayes Valley Courts", "neighborhood": "Hayes Valley", "state": "CA", "lat": 37.776, "lng": -122.424, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 2},
+    {"id": 10, "city_slug": "san-francisco", "name": "Panhandle Courts", "neighborhood": "Panhandle", "state": "CA", "lat": 37.772, "lng": -122.445, "surface": "asphalt", "indoor": false, "lights": false, "hoops": 2},
+    {"id": 11, "city_slug": "san-francisco", "name": "Joe DiMaggio Courts", "neighborhood": "North Beach", "state": "CA", "lat": 37.803, "lng": -122.414, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 2},
+    {"id": 12, "city_slug": "san-francisco", "name": "Mission 17th Street Courts", "neighborhood": "Mission", "state": "CA", "lat": 37.763, "lng": -122.421, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 2},
+
+    {"id": 13, "city_slug": "san-diego", "name": "La Jolla Rec Center", "neighborhood": "La Jolla", "state": "CA", "lat": 32.847, "lng": -117.273, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 4},
+    {"id": 14, "city_slug": "san-diego", "name": "Ocean Beach Rec Center", "neighborhood": "Ocean Beach", "state": "CA", "lat": 32.749, "lng": -117.251, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 4},
+    {"id": 15, "city_slug": "san-diego", "name": "Balboa Park Courts", "neighborhood": "Balboa Park", "state": "CA", "lat": 32.731, "lng": -117.146, "surface": "asphalt", "indoor": false, "lights": true, "hoops": 6},
+    {"id": 16, "city_slug": "san-diego", "name": "North Park Rec Center", "neighborhood": "North Park", "state": "CA", "lat": 32.745, "lng": -117.129, "surface": "asphalt", "indoor": false, "lights": false, "hoops": 2}
+  ]
+}
+```
+
+**Video embed for all courts (MVP):** always `https://www.youtube.com/watch?v=pojqw4u8TZk`
+
+---
+
+## 13) Court Detail (MVP)
+
+* Player at top, always placeholder video.
+* Busy meter: state + last updated; quick vote bar.
+* Facts: surface, lights, indoor/outdoor, hoops, neighborhood.
+* Actions: share, favorite, report.
