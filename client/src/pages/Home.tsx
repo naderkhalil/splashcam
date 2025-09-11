@@ -26,11 +26,11 @@ export default function Home() {
       <div className="bg-gradient-to-br from-primary/10 via-background to-primary/5 py-16 px-4">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <div className="space-y-4">
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground">
-              Splash Cam
+            <h1 className="text-5xl md:text-7xl font-display font-black text-foreground tracking-tight">
+              SPLASH CAM
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground font-medium">
-              Live basketball court views and busy levels
+            <p className="text-xl md:text-2xl text-primary font-display font-semibold tracking-wide">
+              STREETBALL COURTS • LIVE VIEWS • REAL TIME
             </p>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Browse courts in your city, watch live cams, and see how busy they are right now.
@@ -51,8 +51,8 @@ export default function Home() {
       <div className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">
-              Everything you need to find your next game
+            <h2 className="text-3xl font-display font-bold text-foreground mb-4 tracking-wide">
+              EVERYTHING YOU NEED TO FIND YOUR NEXT GAME
             </h2>
             <p className="text-lg text-muted-foreground">
               Real-time court information at your fingertips
@@ -103,8 +103,8 @@ export default function Home() {
       <div id="cities" className="py-16 px-4 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">
-              Available Cities
+            <h2 className="text-3xl font-display font-bold text-foreground mb-4 tracking-wide">
+              AVAILABLE CITIES
             </h2>
             <p className="text-lg text-muted-foreground">
               Choose a city to browse basketball courts

@@ -26,8 +26,8 @@ export function Header() {
               <MapPin className="w-5 h-5 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-foreground">Splash Cam</h1>
-              <p className="text-xs text-muted-foreground hidden sm:block">Live Court Views</p>
+              <h1 className="text-xl font-display font-black text-foreground tracking-tight">SPLASH CAM</h1>
+              <p className="text-xs text-primary hidden sm:block font-semibold">LIVE COURT VIEWS</p>
             </div>
           </Link>
 

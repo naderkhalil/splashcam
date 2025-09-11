@@ -114,7 +114,7 @@ export default function CourtPage() {
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-3xl font-bold text-foreground">{court.name}</h1>
+            <h1 className="text-3xl font-display font-black text-foreground tracking-tight">{court.name.toUpperCase()}</h1>
             <div className="flex items-center gap-2 text-lg text-muted-foreground">
               <MapPin className="w-5 h-5" />
               <span>{court.neighborhood}, {court.state}</span>

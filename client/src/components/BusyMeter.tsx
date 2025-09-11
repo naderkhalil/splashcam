@@ -14,23 +14,23 @@ interface BusyMeterProps {
 const busyConfig = {
   low: {
     color: "bg-busy-low",
-    textColor: "text-green-700 dark:text-green-300",
-    label: "Empty",
-    description: "Come play!",
+    textColor: "text-green-400",
+    label: "DEAD",
+    description: "Empty court, come ball!",
     icon: Users,
   },
   medium: {
     color: "bg-busy-medium", 
-    textColor: "text-amber-700 dark:text-amber-300",
-    label: "Getting Busy",
-    description: "Good energy",
+    textColor: "text-amber-400",
+    label: "POPPIN'",
+    description: "Good runs happening",
     icon: TrendingUp,
   },
   high: {
     color: "bg-busy-high",
-    textColor: "text-red-700 dark:text-red-300", 
-    label: "Packed",
-    description: "Wait or next court",
+    textColor: "text-red-400", 
+    label: "PACKED",
+    description: "Next game or wait",
     icon: Clock,
   },
 };
@@ -51,7 +51,7 @@ export function BusyMeter({ courtId, currentLevel, lastUpdated, onVote }: BusyMe
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <Icon className={`w-5 h-5 ${config.textColor}`} />
-          <h3 className="font-semibold text-foreground">Court Activity</h3>
+          <h3 className="font-display font-bold text-foreground tracking-wide">COURT STATUS</h3>
         </div>
         <Badge 
           variant="secondary" 
@@ -82,7 +82,7 @@ export function BusyMeter({ courtId, currentLevel, lastUpdated, onVote }: BusyMe
 
       {/* Vote Buttons */}
       <div className="space-y-2">
-        <p className="text-sm font-medium text-foreground">How busy is it right now?</p>
+        <p className="text-sm font-display font-semibold text-foreground tracking-wide">HOW'S THE COURT RIGHT NOW?</p>
         <div className="flex gap-2">
           <Button
             size="sm"
@@ -91,25 +91,25 @@ export function BusyMeter({ courtId, currentLevel, lastUpdated, onVote }: BusyMe
             className="flex-1 text-xs"
             data-testid="button-vote-low"
           >
-            Empty
+            DEAD
           </Button>
           <Button
             size="sm" 
             variant={userVote === 'medium' ? 'default' : 'outline'}
             onClick={() => handleVote('medium')}
-            className="flex-1 text-xs"
+            className="flex-1 text-xs font-semibold"
             data-testid="button-vote-medium"
           >
-            Getting Busy
+            POPPIN'
           </Button>
           <Button
             size="sm"
             variant={userVote === 'high' ? 'default' : 'outline'} 
             onClick={() => handleVote('high')}
-            className="flex-1 text-xs"
+            className="flex-1 text-xs font-semibold"
             data-testid="button-vote-high"
           >
-            Packed
+            PACKED
           </Button>
         </div>
       </div>

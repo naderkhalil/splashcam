@@ -54,9 +54,9 @@ export function CourtCard({
               variant="secondary" 
               className={`${busyLevel === 'low' ? 'bg-busy-low' : 
                          busyLevel === 'medium' ? 'bg-busy-medium' : 'bg-busy-high'} 
-                         text-white border-0 text-xs`}
+                         text-white border-0 text-xs font-display font-bold tracking-wide`}
             >
-              {busyLevel === 'low' ? 'Empty' : busyLevel === 'medium' ? 'Busy' : 'Packed'}
+              {busyLevel === 'low' ? 'DEAD' : busyLevel === 'medium' ? 'POPPIN\'' : 'PACKED'}
             </Badge>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function CourtCard({
       <CardContent className="p-4">
         <div className="space-y-3">
           <div>
-            <h3 className="font-semibold text-lg text-foreground">{court.name}</h3>
+            <h3 className="font-display font-bold text-lg text-foreground tracking-wide">{court.name.toUpperCase()}</h3>
             <div className="flex items-center gap-1 text-sm text-muted-foreground">
               <MapPin className="w-4 h-4" />
               <span>{court.neighborhood}, {court.state}</span>

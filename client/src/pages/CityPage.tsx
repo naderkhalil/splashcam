@@ -101,8 +101,8 @@ export default function CityPage() {
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <MapPin className="w-6 h-6 text-primary" />
-                <h1 className="text-3xl font-bold text-foreground">
-                  {city.name}
+                <h1 className="text-3xl font-display font-black text-foreground tracking-tight">
+                  {city.name.toUpperCase()}
                 </h1>
                 <Badge variant="outline">{city.state}</Badge>
               </div>
