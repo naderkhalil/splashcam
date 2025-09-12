@@ -165,6 +165,7 @@ export class MemStorage implements IStorage {
 
     // Add courts
     const courts: Court[] = [
+      // San Diego courts
       {
         id: 1,
         city_slug: 'san-diego',
@@ -193,6 +194,21 @@ export class MemStorage implements IStorage {
       },
       {
         id: 3,
+        city_slug: 'san-diego',
+        name: 'Mission Beach Courts',
+        neighborhood: 'Mission Beach',
+        state: 'CA',
+        lat: 32.7767,
+        lng: -117.2533,
+        surface: 'asphalt',
+        indoor: false,
+        lights: false,
+        hoops: 2
+      },
+      
+      // Los Angeles courts
+      {
+        id: 4,
         city_slug: 'los-angeles',
         name: 'Venice Beach Courts',
         neighborhood: 'Venice',
@@ -205,7 +221,35 @@ export class MemStorage implements IStorage {
         hoops: 3
       },
       {
-        id: 4,
+        id: 5,
+        city_slug: 'los-angeles',
+        name: 'Echo Park Courts',
+        neighborhood: 'Echo Park',
+        state: 'CA',
+        lat: 34.0786,
+        lng: -118.2599,
+        surface: 'asphalt',
+        indoor: false,
+        lights: false,
+        hoops: 2
+      },
+      {
+        id: 6,
+        city_slug: 'los-angeles',
+        name: 'Pan Pacific Park Courts',
+        neighborhood: 'Fairfax',
+        state: 'CA',
+        lat: 34.0751,
+        lng: -118.3495,
+        surface: 'concrete',
+        indoor: false,
+        lights: true,
+        hoops: 4
+      },
+      
+      // San Francisco courts
+      {
+        id: 7,
         city_slug: 'san-francisco',
         name: 'Mission Dolores Courts',
         neighborhood: 'Mission',
@@ -218,7 +262,61 @@ export class MemStorage implements IStorage {
         hoops: 2
       },
       {
-        id: 5,
+        id: 8,
+        city_slug: 'san-francisco',
+        name: 'Panhandle Courts',
+        neighborhood: 'Panhandle',
+        state: 'CA',
+        lat: 37.7719,
+        lng: -122.4453,
+        surface: 'asphalt',
+        indoor: false,
+        lights: false,
+        hoops: 2
+      },
+      {
+        id: 9,
+        city_slug: 'san-francisco',
+        name: 'Joe DiMaggio Courts',
+        neighborhood: 'North Beach',
+        state: 'CA',
+        lat: 37.8026,
+        lng: -122.4143,
+        surface: 'concrete',
+        indoor: false,
+        lights: true,
+        hoops: 2
+      },
+      {
+        id: 10,
+        city_slug: 'san-francisco',
+        name: 'Hayes Valley Courts',
+        neighborhood: 'Hayes Valley',
+        state: 'CA',
+        lat: 37.7749,
+        lng: -122.4244,
+        surface: 'asphalt',
+        indoor: false,
+        lights: true,
+        hoops: 2
+      },
+      {
+        id: 11,
+        city_slug: 'san-francisco',
+        name: 'Glen Park Courts',
+        neighborhood: 'Glen Park',
+        state: 'CA',
+        lat: 37.7337,
+        lng: -122.4331,
+        surface: 'concrete',
+        indoor: false,
+        lights: true,
+        hoops: 4
+      },
+      
+      // New York courts
+      {
+        id: 12,
         city_slug: 'new-york',
         name: 'The Cage at West 4th',
         neighborhood: 'Greenwich Village',
@@ -229,6 +327,45 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 4
+      },
+      {
+        id: 13,
+        city_slug: 'new-york',
+        name: 'Rucker Park',
+        neighborhood: 'Harlem',
+        state: 'NY',
+        lat: 40.8283,
+        lng: -73.9375,
+        surface: 'asphalt',
+        indoor: false,
+        lights: true,
+        hoops: 4
+      },
+      {
+        id: 14,
+        city_slug: 'new-york',
+        name: 'Tompkins Square Park Courts',
+        neighborhood: 'East Village',
+        state: 'NY',
+        lat: 40.7264,
+        lng: -73.9816,
+        surface: 'asphalt',
+        indoor: false,
+        lights: true,
+        hoops: 4
+      },
+      {
+        id: 15,
+        city_slug: 'new-york',
+        name: 'Brooklyn Bridge Park Courts',
+        neighborhood: 'Brooklyn Heights',
+        state: 'NY',
+        lat: 40.7024,
+        lng: -73.9969,
+        surface: 'concrete',
+        indoor: false,
+        lights: true,
+        hoops: 6
       }
     ];
     
@@ -239,11 +376,25 @@ export class MemStorage implements IStorage {
 
     // Add some sample votes
     const sampleVotes = [
+      // San Diego
       { court_id: 1, busy_level: 'medium' as BusyLevel },
       { court_id: 2, busy_level: 'low' as BusyLevel },
       { court_id: 3, busy_level: 'high' as BusyLevel },
-      { court_id: 4, busy_level: 'low' as BusyLevel },
-      { court_id: 5, busy_level: 'high' as BusyLevel }
+      // Los Angeles
+      { court_id: 4, busy_level: 'high' as BusyLevel },
+      { court_id: 5, busy_level: 'low' as BusyLevel },
+      { court_id: 6, busy_level: 'medium' as BusyLevel },
+      // San Francisco
+      { court_id: 7, busy_level: 'low' as BusyLevel },
+      { court_id: 8, busy_level: 'medium' as BusyLevel },
+      { court_id: 9, busy_level: 'high' as BusyLevel },
+      { court_id: 10, busy_level: 'medium' as BusyLevel },
+      { court_id: 11, busy_level: 'low' as BusyLevel },
+      // New York
+      { court_id: 12, busy_level: 'high' as BusyLevel },
+      { court_id: 13, busy_level: 'medium' as BusyLevel },
+      { court_id: 14, busy_level: 'low' as BusyLevel },
+      { court_id: 15, busy_level: 'high' as BusyLevel }
     ];
     
     sampleVotes.forEach(vote => {
