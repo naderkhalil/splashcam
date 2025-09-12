@@ -184,8 +184,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 2,
-        image_url: 'https://images.unsplash.com/photo-1574626780693-0dde3e62b3b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Joshua Peacock on Unsplash'
+        image_url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Ben Hershey on Unsplash'
       },
       {
         id: 2,
@@ -199,8 +199,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 4,
-        image_url: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1180&q=80',
-        image_attribution: 'Photo by Grant Durr on Unsplash'
+        image_url: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Logan Weaver on Unsplash'
       },
       {
         id: 3,
@@ -231,8 +231,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 3,
-        image_url: 'https://images.unsplash.com/photo-1519861531473-9200262188bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80',
-        image_attribution: 'Photo by TJ Dragotta on Unsplash'
+        image_url: 'https://images.unsplash.com/photo-1530549387789-4c1017266635?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Venice Beach Basketball Courts - Photo by Ben Hershey on Unsplash'
       },
       {
         id: 5,
@@ -278,8 +278,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: false,
         hoops: 2,
-        image_url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Wesley Tingey on Unsplash'
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Mission_Dolores_Park.JPG',
+        image_attribution: 'Mission Dolores Park - Wikimedia Commons (CC BY-SA 3.0)'
       },
       {
         id: 8,
@@ -355,8 +355,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 4,
-        image_url: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Edgar Castrejon on Unsplash'
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/West_4th_St_Courts_td_%282019-03-27%29_07.jpg/1200px-West_4th_St_Courts_td_%282019-03-27%29_07.jpg',
+        image_attribution: 'The Cage at West 4th Street - Wikimedia Commons (CC BY-SA 4.0)'
       },
       {
         id: 13,
@@ -370,8 +370,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 4,
-        image_url: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Danny Lines on Unsplash'
+        image_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Rucker_Park_%28WTM_wikiWhat_036%29.jpg/1200px-Rucker_Park_%28WTM_wikiWhat_036%29.jpg',
+        image_attribution: 'Rucker Park, Harlem - Wikimedia Commons (CC BY-SA 3.0)'
       },
       {
         id: 14,
