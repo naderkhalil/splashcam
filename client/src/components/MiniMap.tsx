@@ -33,11 +33,11 @@ export function MiniMap({ lat, lng, courtId }: MiniMapProps) {
         scrollWheelZoom={false}
         doubleClickZoom={false}
         zoomControl={false}
-        attributionControl={false}
+        attributionControl={true}
       >
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution=""
+          attribution="&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors"
         />
         <Marker position={[lat, lng]} />
       </MapContainer>
