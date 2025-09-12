@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Play, Volume2, VolumeX, Maximize } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
+import { PremiumOverlay } from "./PremiumOverlay";
 
 interface VideoPlayerProps {
   courtName: string;
@@ -15,6 +17,7 @@ export function VideoPlayer({
 }: VideoPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const { isAuthenticated, isLoading } = useAuth();
 
   // Extract YouTube video ID from URL
   const getYouTubeId = (url: string) => {
@@ -28,6 +31,10 @@ export function VideoPlayer({
     : null;
 
   const handlePlay = () => {
+    // Don't allow video play if not authenticated
+    if (!isAuthenticated) {
+      return; // Premium overlay will handle this
+    }
     console.log('Play button clicked for:', courtName);
     setIsPlaying(!isPlaying);
   };
@@ -51,6 +58,11 @@ export function VideoPlayer({
 
   return (
     <div className="relative group">
+      {/* Premium overlay for unauthenticated users */}
+      {!isLoading && !isAuthenticated && (
+        <PremiumOverlay courtName={courtName} />
+      )}
+
       {/* Live indicator */}
       {isLive && (
         <div className="absolute top-4 left-4 z-20">
