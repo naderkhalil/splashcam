@@ -5,9 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FavoriteButton } from "./FavoriteButton";
 import { BusyMeter } from "./BusyMeter";
+import { MiniMap } from "./MiniMap";
 import type { Court, BusyLevel } from "@shared/schema";
 
-// Import court images
+// Fallback images for development
 import veniceBeachImg from "@assets/generated_images/Venice_Beach_basketball_court_b5b9ad56.png";
 import nycImg from "@assets/generated_images/NYC_streetball_court_a0d585cb.png";
 import sfImg from "@assets/generated_images/San_Francisco_basketball_court_13ad4d4d.png";
@@ -21,20 +22,23 @@ interface CourtCardProps {
   showBusyMeter?: boolean;
 }
 
-//todo: remove mock functionality - images will be from court data
-const getCourtImage = (courtId: number) => {
+// Fallback image function for development
+const getFallbackImage = (courtId: number) => {
   const images = [veniceBeachImg, nycImg, sfImg, sdImg];
   return images[(courtId - 1) % images.length];
 };
 
 export function CourtCard({ 
   court, 
-  busyLevel = 'low', 
-  lastUpdated = '10 min ago',
+  busyLevel, 
+  lastUpdated,
   onVote,
   showBusyMeter = false 
 }: CourtCardProps) {
-  const courtImage = getCourtImage(court.id);
+  // Use real image from court data, fallback to generated images
+  const courtImage = court.image_url || getFallbackImage(court.id);
+  const currentBusyLevel = busyLevel || 'low';
+  const currentLastUpdated = lastUpdated || '10 min ago';
 
   return (
     <Card className="hover-elevate transition-all duration-200" data-testid={`card-court-${court.id}`}>
@@ -44,7 +48,13 @@ export function CourtCard({
             src={courtImage} 
             alt={`${court.name} basketball court`}
             className="w-full h-48 object-cover rounded-t-lg"
+            data-testid={`img-court-${court.id}`}
           />
+          {court.image_attribution && (
+            <div className="absolute bottom-1 right-1 text-xs text-white bg-black bg-opacity-50 px-1 rounded">
+              {court.image_attribution}
+            </div>
+          )}
           <div className="absolute top-3 right-3">
             <FavoriteButton courtId={court.id} courtName={court.name} />
           </div>
@@ -52,11 +62,11 @@ export function CourtCard({
           <div className="absolute bottom-3 left-3">
             <Badge 
               variant="secondary" 
-              className={`${busyLevel === 'low' ? 'bg-busy-low' : 
-                         busyLevel === 'medium' ? 'bg-busy-medium' : 'bg-busy-high'} 
+              className={`${currentBusyLevel === 'low' ? 'bg-busy-low' : 
+                         currentBusyLevel === 'medium' ? 'bg-busy-medium' : 'bg-busy-high'} 
                          text-white border-0 text-xs font-display font-bold tracking-wide`}
             >
-              {busyLevel === 'low' ? 'DEAD' : busyLevel === 'medium' ? 'POPPIN\'' : 'PACKED'}
+              {currentBusyLevel === 'low' ? 'DEAD' : currentBusyLevel === 'medium' ? 'POPPIN\'' : 'PACKED'}
             </Badge>
           </div>
         </div>
@@ -87,12 +97,18 @@ export function CourtCard({
             </Badge>
           </div>
 
+          {/* Mini Map */}
+          <div className="space-y-2">
+            <h4 className="text-sm font-semibold text-foreground">Location</h4>
+            <MiniMap lat={court.lat} lng={court.lng} courtId={court.id} />
+          </div>
+
           {/* Busy meter */}
-          {showBusyMeter && (
+          {showBusyMeter && onVote && (
             <BusyMeter
               courtId={court.id}
-              currentLevel={busyLevel}
-              lastUpdated={lastUpdated}
+              currentLevel={currentBusyLevel}
+              lastUpdated={currentLastUpdated}
               onVote={onVote}
             />
           )}

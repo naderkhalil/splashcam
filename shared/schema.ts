@@ -27,6 +27,8 @@ export const courts = pgTable("courts", {
   indoor: boolean("indoor").notNull().default(false),
   lights: boolean("lights").notNull().default(false),
   hoops: integer("hoops").notNull(),
+  image_url: text("image_url").notNull(),
+  image_attribution: text("image_attribution").default(""),
 });
 
 export const courtVotes = pgTable("court_votes", {

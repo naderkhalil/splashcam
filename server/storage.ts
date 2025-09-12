@@ -92,7 +92,13 @@ export class MemStorage implements IStorage {
 
   async createCourt(insertCourt: InsertCourt): Promise<Court> {
     const id = this.courtIdCounter++;
-    const court: Court = { ...insertCourt, id };
+    const court: Court = { 
+      ...insertCourt, 
+      id,
+      indoor: insertCourt.indoor ?? false,
+      lights: insertCourt.lights ?? false,
+      image_attribution: insertCourt.image_attribution ?? ""
+    };
     this.courts.set(id, court);
     return court;
   }
@@ -177,7 +183,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: true,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1574626780693-0dde3e62b3b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Joshua Peacock on Unsplash'
       },
       {
         id: 2,
@@ -190,7 +198,9 @@ export class MemStorage implements IStorage {
         surface: 'concrete',
         indoor: false,
         lights: true,
-        hoops: 4
+        hoops: 4,
+        image_url: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1180&q=80',
+        image_attribution: 'Photo by Grant Durr on Unsplash'
       },
       {
         id: 3,
@@ -203,7 +213,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: false,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1577223625816-7546f13df25d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Logan Weaver on Unsplash'
       },
       
       // Los Angeles courts
@@ -218,7 +230,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: true,
-        hoops: 3
+        hoops: 3,
+        image_url: 'https://images.unsplash.com/photo-1519861531473-9200262188bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80',
+        image_attribution: 'Photo by TJ Dragotta on Unsplash'
       },
       {
         id: 5,
@@ -231,7 +245,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: false,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Markus Spiske on Unsplash'
       },
       {
         id: 6,
@@ -244,7 +260,9 @@ export class MemStorage implements IStorage {
         surface: 'concrete',
         indoor: false,
         lights: true,
-        hoops: 4
+        hoops: 4,
+        image_url: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Edgar Chaparro on Unsplash'
       },
       
       // San Francisco courts
@@ -259,7 +277,9 @@ export class MemStorage implements IStorage {
         surface: 'concrete',
         indoor: false,
         lights: false,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Wesley Tingey on Unsplash'
       },
       {
         id: 8,
@@ -272,7 +292,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: false,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Peter Berko on Unsplash'
       },
       {
         id: 9,
@@ -285,7 +307,9 @@ export class MemStorage implements IStorage {
         surface: 'concrete',
         indoor: false,
         lights: true,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1588020961085-5e4b42b8e8d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Keith Tan on Unsplash'
       },
       {
         id: 10,
@@ -298,7 +322,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: true,
-        hoops: 2
+        hoops: 2,
+        image_url: 'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Lorenzo Marzullo on Unsplash'
       },
       {
         id: 11,
@@ -311,7 +337,9 @@ export class MemStorage implements IStorage {
         surface: 'concrete',
         indoor: false,
         lights: true,
-        hoops: 4
+        hoops: 4,
+        image_url: 'https://images.unsplash.com/photo-1607686034107-5b43d5b21206?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Pavel Neznanov on Unsplash'
       },
       
       // New York courts
@@ -326,7 +354,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: true,
-        hoops: 4
+        hoops: 4,
+        image_url: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Edgar Castrejon on Unsplash'
       },
       {
         id: 13,
@@ -339,7 +369,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: true,
-        hoops: 4
+        hoops: 4,
+        image_url: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Danny Lines on Unsplash'
       },
       {
         id: 14,
@@ -352,7 +384,9 @@ export class MemStorage implements IStorage {
         surface: 'asphalt',
         indoor: false,
         lights: true,
-        hoops: 4
+        hoops: 4,
+        image_url: 'https://images.unsplash.com/photo-1591117207239-788bf8de6c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Ousa Chea on Unsplash'
       },
       {
         id: 15,
@@ -365,7 +399,9 @@ export class MemStorage implements IStorage {
         surface: 'concrete',
         indoor: false,
         lights: true,
-        hoops: 6
+        hoops: 6,
+        image_url: 'https://images.unsplash.com/photo-1553300911-c9250a9f2c82?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+        image_attribution: 'Photo by Paul Green on Unsplash'
       }
     ];
     
