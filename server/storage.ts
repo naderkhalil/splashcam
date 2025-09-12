@@ -297,8 +297,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: false,
         hoops: 2,
-        image_url: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Mission_Dolores_Park.JPG',
-        image_attribution: 'Mission Dolores Park - Wikimedia Commons (CC BY-SA 3.0)'
+        image_url: '/attached_assets/dolores_1757651287807.png',
+        image_attribution: 'Mission Dolores Courts - Splash Cam'
       },
       {
         id: 8,
@@ -312,8 +312,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: false,
         hoops: 2,
-        image_url: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Peter Berko on Unsplash'
+        image_url: '/attached_assets/panhandle_1757651287807.png',
+        image_attribution: 'Panhandle Courts - Splash Cam'
       },
       {
         id: 9,
@@ -327,8 +327,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 2,
-        image_url: 'https://images.unsplash.com/photo-1588020961085-5e4b42b8e8d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Keith Tan on Unsplash'
+        image_url: '/attached_assets/joedemaggio_1757651287807.png',
+        image_attribution: 'Joe DiMaggio Courts - Splash Cam'
       },
       {
         id: 10,
@@ -342,23 +342,8 @@ export class MemStorage implements IStorage {
         indoor: false,
         lights: true,
         hoops: 2,
-        image_url: 'https://images.unsplash.com/photo-1566577739112-5180d4bf9390?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Lorenzo Marzullo on Unsplash'
-      },
-      {
-        id: 11,
-        city_slug: 'san-francisco',
-        name: 'Glen Park Courts',
-        neighborhood: 'Glen Park',
-        state: 'CA',
-        lat: 37.7337,
-        lng: -122.4331,
-        surface: 'concrete',
-        indoor: false,
-        lights: true,
-        hoops: 4,
-        image_url: 'https://images.unsplash.com/photo-1607686034107-5b43d5b21206?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
-        image_attribution: 'Photo by Pavel Neznanov on Unsplash'
+        image_url: '/attached_assets/hayes_1757651287807.png',
+        image_attribution: 'Hayes Valley Courts - Splash Cam'
       },
       
       // New York courts
